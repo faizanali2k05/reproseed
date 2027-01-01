@@ -21,9 +21,8 @@ def test_seeded_bytes_and_uuid_are_stable() -> None:
 
 
 def test_bytes_rejects_negative_length() -> None:
-    with seeded(1) as run:
-        with pytest.raises(ValueError):
-            run.bytes(length=-1)
+    with seeded(1) as run, pytest.raises(ValueError):
+        run.bytes(length=-1)
 
 
 def test_local_helpers_and_forks_are_repeatable() -> None:
